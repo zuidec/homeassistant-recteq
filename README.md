@@ -62,6 +62,7 @@ After cloud listing, we still UDP-scan the local network to discover the grill's
 | DualFire 2000 | `q5utybemjsoh72nx` | ✅ |
 | RT-B380X Bullseye Deluxe | `fasfaumc9mykaws3` | ✅ |
 | Deck Boss 900 / E-series 1300 | `js3ouva4uggbifzo` | ✅ |
+| RT-590 | `pcxrbwousudyvl8t` | Power, setpoint, pit temp and probe A checked on a grill |
 | RT-700, RT-1250, etc. | — | Setup shows your grill's product id if it isn't supported; open an issue with it |
 
 Adding a new model is a small PR — append a DP map to `const.PRODUCT_DP_MAPS`. Issues with diagnostic dumps welcome.

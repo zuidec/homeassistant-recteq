@@ -170,6 +170,28 @@ DECK_BOSS_900_DPS = [
     (109, "binary_sensor", "probe_failure", "Temp Probe Failure (ER3)", {"device_class": "problem"}),
 ]
 
+# ── RT-590 DP map ──────────────────────────────────────────────────────────
+# Product id pcxrbwousudyvl8t (shared with Tuya Local's RT-1250 definition).
+# Power (DP1), setpoint, pit temp and probe A confirmed against the recteq app
+# during a cook on 2026-12-24. Probe B and error flags are unconfirmed.
+
+RT590_DPS = [
+    (1, "switch", "power", "Power", {}),
+    (101, "number", "setpoint", "Setpoint",
+     {"min": 180, "max": 500, "step": 5, "unit": "°F", "icon": "mdi:thermometer-chevron-up"}),
+    (102, "sensor", "pit_temp", "Pit Temp",
+     {"unit": "°F", "device_class": "temperature"}),
+    (103, "sensor", "min_feed", "Min Feed Rate", {}),
+    (104, "sensor", "probe_a", "Probe A",
+     {"unit": "°F", "device_class": "temperature", "zero_is_unplugged": True}),
+    (105, "sensor", "probe_b", "Probe B",
+     {"unit": "°F", "device_class": "temperature", "zero_is_unplugged": True}),
+    (106, "sensor", "calibration", "Temp Calibration", {}),
+    (108, "binary_sensor", "power_failure", "Power Failure", {"device_class": "problem"}),
+    (109, "binary_sensor", "ignite_failure", "Ignition Failure", {"device_class": "problem"}),
+    (110, "binary_sensor", "error_110", "Error 110", {"device_class": "problem"}),
+]
+
 # Product ID → DP map (cloud API tells us which model we're talking to).
 # When new RecTeq models surface, add their DUALFIRE_DPS-equivalent here.
 DUALFIRE_PRODUCT_ID = "q5utybemjsoh72nx"
@@ -177,6 +199,7 @@ PRODUCT_DP_MAPS = {
     DUALFIRE_PRODUCT_ID: DUALFIRE_DPS,       # DualFire 2000
     "fasfaumc9mykaws3": BULLSEYE_DELUXE_DPS,  # RT-B380X Bullseye Deluxe
     "js3ouva4uggbifzo": DECK_BOSS_900_DPS,    # Deck Boss 900, E-series 1300
+    "pcxrbwousudyvl8t": RT590_DPS,            # RT-590
 }
 
 
